@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arul Pandi P | Creative Graphic Designer & Visual Storyteller Portfolio</title>
+    <meta name="description" content="Official portfolio of Arul Pandi P, Creative Graphic Designer and Visual Storyteller based in Tamil Nadu. Specializing in premium event posters, brand logos, packaging layout, UI design, and print production media. Explore my original creative works.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Design Tokens & Variables --- */
+        :root {
+            --bg: #060606;
+            --panel: #101010;
+            --panel2: #171717;
+            --text: #ffffff;
+            --muted: #b8b8b8;
+            --gold: #ffbf00;
+            --gold2: #ff8a00;
+            --line: rgba(255, 255, 255, .12);
+            --glass: rgba(255, 255, 255, .07);
+            --shadow: 0 30px 80px rgba(0, 0, 0, .45);
+            --transition: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- Base Resets --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 12% 5%, rgba(255, 191, 0, .18), transparent 28%),
+                        radial-gradient(circle at 90% 15%, rgba(255, 138, 0, .13), transparent 25%),
+                        linear-gradient(180deg, #050505, #0f0f0f 42%, #080808);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        ::selection {
+            background: var(--gold);
+            color: #111111;
+        }
+
+        /* --- Interactive Utilities --- */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #050505;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            transition: opacity 0.7s var(--transition), visibility 0.7s var(--transition);
+        }
+        .loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(34px, 7vw, 76px);
+            font-weight: 900;
+            letter-spacing: -3px;
+        }
+        .gold { color: var(--gold); }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold2));
+            z-index: 999;
+            width: 0%;
+        }
+        .cursor {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            mix-blend-mode: difference;
+            transition: transform 0.1s var(--transition);
+        }
+        .glow {
+            position: fixed;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(255, 191, 0, .13), transparent 60%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        .top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: var(--gold);
+            color: #111111;
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            z-index: 80;
+            box-shadow: 0 10px 35px rgba(0,0,0,.4);
+            transition: transform 0.3s var(--transition);
+        }
+        .top:hover {
+            transform: translateY(-4px);
+        }
+
+        /* --- Navigation Layout --- */
+        .nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1180px, 92%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 7, .72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 999px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.3);
+            transition: transform 0.4s var(--transition);
+        }
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900;
+            letter-spacing: .4px;
+        }
+        .brand span { color: var(--gold); }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .nav-links a {
+            font-weight: 600;
+            transition: color .25s ease;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .menu-btn {
+            display: none;
+            background: none;
+            color: #ffffff;
+            border: 0;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- Structural Framework System --- */
+        .section {
+            width: min(1180px, 92%);
+            margin: auto;
+            padding: 105px 0;
+        }
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            position: relative;
+            padding-top: 88px;
+        }
+        .hero-grid {
+            width: min(1180px, 92%);
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        /* --- Shared UI Elements --- */
+        .eyebrow {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 8px 13px;
+            color: var(--gold);
+            background: var(--glass);
+            font-weight: 800;
+            font-size: 13px;
+        }
+        .eyebrow:before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 18px var(--gold);
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 8vw, 104px);
+            line-height: .92;
+            margin: 24px 0 16px;
+            letter-spacing: -4px;
+        }
+        .gradient {
+            background: linear-gradient(90deg, #ffffff, var(--gold), #ff8a00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .lead {
+            font-size: clamp(17px, 2vw, 22px);
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 700px;
+        }
+        .typing {
+            color: #ffffff;
+            font-weight: 900;
+            border-right: 3px solid var(--gold);
+            padding-right: 5px;
+        }
+        .cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--line);
+            padding: 14px 20px;
+            border-radius: 15px;
+            font-weight: 900;
+            background: var(--glass);
+            color: #ffffff;
+            transition: border-color 0.28s ease, transform 0.28s ease, background 0.28s ease;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+        .btn.primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            color: #111111;
+            border-color: var(--gold);
+        }
+        .btn.whatsapp {
+            background: #25d366;
+            color: #ffffff;
+            border-color: #25d366;
+        }
+        .btn.whatsapp:hover {
+            background: #20ba5a;
+            border-color: #20ba5a;
+        }
+
+        /* --- Hero Interactive Profile Cards --- */
+        .hero-card {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: 36px;
+            padding: 18px;
+            background: linear-gradient(160deg, rgba(255,191,0,.18), rgba(255,255,255,.045));
+            box-shadow: var(--shadow);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .hero-card:after {
+            content: "";
+            position: absolute;
+            inset: 30px -10px -10px 30px;
+            border: 1px solid rgba(255,191,0,.25);
+            border-radius: 36px;
+            z-index: -1;
+        }
+        .profile {
+            border-radius: 28px;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            object-position: center top;
+            width: 100%;
+        }
+        .hero-badge {
+            position: absolute;
+            left: -18px;
+            bottom: 35px;
+            background: #050505;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 15px 18px;
+            box-shadow: var(--shadow);
+        }
+        .hero-badge b {
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        /* --- Ambient Animation Assets --- */
+        .floating {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .45;
+            animation: float 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .f1 { width: 170px; height: 170px; background: var(--gold); right: 8%; top: 18%; }
+        .f2 { width: 120px; height: 120px; background: #ffffff; left: 7%; bottom: 18%; animation-delay: 2s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-32px) translateX(14px); }
+        }
+        .shape {
+            position: absolute;
+            border: 1px solid rgba(255,191,0,.18);
+            border-radius: 28px;
+            animation: spin 18s linear infinite;
+            pointer-events: none;
+        }
+        .s1 { width: 90px; height: 90px; left: 13%; top: 22%; }
+        .s2 { width: 70px; height: 70px; right: 18%; bottom: 14%; animation-duration: 22s; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- Component Layout Panels --- */
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-end;
+            margin-bottom: 34px;
+        }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 5vw, 62px); margin: 0; letter-spacing: -2px; }
+        h3 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 0 0 14px; }
+        .sub { color: var(--muted); line-height: 1.75; max-width: 620px; }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .panel { background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: 0 15px 60px rgba(0,0,0,.15); }
+        .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 35px; }
+        .stat { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: transform 0.3s ease, border-color 0.3s ease; text-align: center; }
+        .stat:hover { transform: translateY(-6px); border-color: rgba(255,191,0,.5); }
+        .stat strong { font-size: clamp(24px, 3.5vw, 34px); color: var(--gold); display: block; }
+        .stat span { display: block; color: var(--muted); font-weight: 700; margin-top: 5px; font-size: 12px; }
+        
+        .timeline { display: grid; gap: 14px; }
+        .time-item { display: grid; grid-template-columns: 120px 1fr; gap: 15px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid transparent; transition: border-color .28s ease, transform .28s ease; }
+        .time-item:hover { border-color: rgba(255,191,0,.35); transform: translateX(5px); }
+        .time-item b { color: var(--gold); }
+
+        .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .service { padding: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,.065), rgba(255,255,255,.025)); border-radius: 22px; transition: transform .3s ease, border-color .3s ease; }
+        .service:hover { transform: translateY(-8px); border-color: var(--gold); }
+        .service i { font-style: normal; font-size: 30px; display: block; margin-bottom: 8px; }
+
+        /* --- Featured Content Area --- */
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .feature-card { cursor: pointer; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--panel); min-height: 405px; box-shadow: 0 18px 60px rgba(0,0,0,.25); transform-style: preserve-3d; transition: transform 0.1s ease; }
+        .feature-card img { height: 100%; width: 100%; object-fit: cover; transition: transform .65s ease; }
+        .feature-card div { position: absolute; left: 0; right: 0; bottom: 0; padding: 25px; background: linear-gradient(transparent, rgba(0, 0, 0, .95)); }
+        .feature-card span, .project-info em { color: var(--gold); font-style: normal; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+        .feature-card:hover img { transform: scale(1.07); }
+
+        /* --- Filter Portfolio Grid Stack System --- */
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+        .filter { border: 1px solid var(--line); background: var(--glass); color: #ffffff; border-radius: 99px; padding: 11px 16px; cursor: pointer; font-weight: 900; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+        .filter.active, .filter:hover { background: var(--gold); color: #111111; border-color: var(--gold); }
+        
+        .portfolio-grid { columns: 4 240px; column-gap: 18px; }
+        .project-card { break-inside: avoid; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--panel); transition: transform .32s var(--transition), box-shadow .32s var(--transition); transform-style: preserve-3d; }
+        .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 70px rgba(0,0,0,.38); }
+        .project-open { width: 100%; border: 0; background: none; color: #ffffff; padding: 0; text-align: left; cursor: pointer; display: block; }
+        .image-wrap { overflow: hidden; background: #111111; display: block; }
+        .project-card img { width: 100%; transition: transform .65s ease; display: block; }
+        .project-card:hover img { transform: scale(1.07); }
+        .project-info { display: flex; justify-content: space-between; gap: 14px; padding: 16px; align-items: flex-end; background: var(--panel); }
+        .project-info strong { display: block; margin-top: 6px; font-size: 15px; }
+        .project-info small { color: var(--muted); font-weight: 700; }
+
+        /* --- Skill Bars Metrics --- */
+        .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .skill { padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--glass); }
+        .skill-head { display: flex; justify-content: space-between; }
+        .bar { height: 10px; background: #272727; border-radius: 99px; margin-top: 14px; overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 99px; transition: width 1.5s ease-in-out; }
+        .software { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 20px; }
+        .soft { border: 1px solid var(--line); background: #101010; border-radius: 18px; padding: 18px; text-align: center; font-weight: 900; color: var(--gold); transition: transform .3s ease, background .3s ease, color .3s ease; }
+        .soft:hover { transform: translateY(-8px) rotate(-2deg); background: var(--gold); color: #111111; }
+
+        /* --- Resume Section --- */
+        .resume-box { display: grid; grid-template-columns: .75fr 1.25fr; gap: 22px; align-items: start; }
+        .resume-img { border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; }
+
+        /* --- Contact Framework --- */
+        .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .contact-list { display: grid; gap: 12px; }
+        .contact-link { border: 1px solid var(--line); background: var(--glass); padding: 15px; border-radius: 16px; color: #ffffff; display: block; transition: border-color 0.25s ease; }
+        .contact-link:hover { border-color: var(--gold); }
+        .contact a, input, textarea, button { font: inherit; }
+        form { display: grid; gap: 12px; }
+        input, textarea { border-radius: 16px; border: 1px solid var(--line); background: var(--glass); color: #ffffff; padding: 15px; outline: none; width: 100%; transition: border-color 0.25s ease; }
+        input:focus, textarea:focus { border-color: var(--gold); }
+        textarea { min-height: 135px; resize: vertical; }
+        .map { margin-top: 15px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); min-height: 180px; background: linear-gradient(135deg, rgba(255,191,0,.16), rgba(255,255,255,.04)); display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); }
+        footer { padding: 34px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); }
+
+        /* --- Showcase Work Modal View Overlay --- */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .modal.active { display: flex; }
+        .modal-box { width: min(1080px, 96vw); max-height: 90vh; overflow-y: auto; background: #101010; border: 1px solid var(--line); border-radius: 28px; display: grid; grid-template-columns: 1fr .8fr; box-shadow: var(--shadow); position: relative; }
+        .modal-img { height: 80vh; object-fit: contain; background: #050505; width: 100%; display: block; }
+        .modal-content { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+        .close { position: absolute; right: 28px; top: 22px; background: var(--gold); color: #111111; border: 0; border-radius: 50%; width: 42px; height: 42px; font-size: 22px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 11; }
+        .meta { display: grid; gap: 12px; margin: 24px 0; }
+        .meta div { padding: 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+        .meta b { color: #ffffff; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+        /* --- Scroll Animation Reveals --- */
+        .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.show { opacity: 1; transform: none; }
+        
+        /* --- Premium Responsive Mobile Framework Adaptations --- */
+        @media(max-width:980px){
+            .nav {
+                top: 12px;
+                padding: 10px 16px;
+                width: 94%;
+            }
+            .hero-grid, .about-grid, .contact, .modal-box, .resume-box { grid-template-columns: 1fr; }
+            .feature-grid, .skills, .service-grid { grid-template-columns: 1fr 1fr; }
+            .stats { 
+                grid-template-columns: repeat(3, 1fr); 
+                gap: 12px;
+                margin-top: 25px;
+            }
+            .stat {
+                padding: 16px 12px;
+                border-radius: 16px;
+            }
+            .nav-links { 
+                display: none; 
+                position: absolute; 
+                top: 60px; 
+                left: 0; 
+                right: 0; 
+                background: rgba(13, 13, 13, 0.96); 
+                border: 1px solid var(--line); 
+                border-radius: 24px; 
+                padding: 24px; 
+                flex-direction: column; 
+                gap: 20px; 
+                text-align: center;
+                box-shadow: var(--shadow);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+            .nav.open .nav-links { display: flex; }
+            .menu-btn { display: block; }
+            .modal-img { height: auto; max-height: 50vh; }
+            .software { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media(max-width:560px){
+            h1 { letter-spacing: -2px; }
+            .feature-grid, .skills, .service-grid, .software { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .section { padding: 65px 0; }
+            .portfolio-grid { columns: 1; }
+            .time-item { grid-template-columns: 1fr; }
+            .cursor, .glow { display: none; }
+            .title-row { display: block; text-align: center; }
+            .title-row .sub { margin: 8px auto 0; }
+            .hero-badge { position: static; margin-top: 16px; display: inline-block; }
+            .profile { aspect-ratio: 1/1; border-radius: 24px; }
+            .cta { flex-direction: column; width: 100%; gap: 10px; }
+            .cta .btn { width: 100%; justify-content: center; padding: 16px; }
+            .panel { padding: 20px; border-radius: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader"><span>Arul<span class="gold">Pandi</span>.P</span></div>
+<div class="scroll-progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="glow" id="glow"></div>
+<a class="top" href="#home" aria-label="Scroll to top">↑</a>
+
+<nav class="nav" id="nav">
+    <a class="brand" href="#home">Arul<span>Pandi</span>.P</a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<header class="hero" id="home">
+    <span class="floating f1"></span>
+    <span class="floating f2"></span>
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <div class="hero-grid">
+        <div class="reveal">
+            <span class="eyebrow">Original Works Only Portfolio</span>
+            <h1>Arul Pandi P<br><span class="gradient">Graphic Designer</span></h1>
+            <p class="lead">I am a qualified and professional Graphic Designer with two years of experience in the designing field. Strong creative skills with a passion for <span class="typing" id="typing">visual communication</span>.</p>
+            <div class="cta">
+                <button class="btn primary" id="btnWorks">View My Original Works</button>
+                <button class="btn" id="btnResume">View Resume</button>
+                <button class="btn" id="btnContact">Hire Me</button>
+                <a class="btn whatsapp" href="https://wa.me/919585684089" target="_blank" rel="noopener">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right:2px; vertical-align:middle;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.06 11.948.06c3.179.001 6.161 1.24 8.413 3.488 2.253 2.248 3.492 5.23 3.49 8.411-.004 6.557-5.338 11.845-11.89 11.845-2.007-.001-3.98-.51-5.733-1.477L0 24zm6.79-3.999c1.65.981 3.26 1.488 4.954 1.489 5.374 0 9.748-4.34 9.751-9.677.002-2.585-1.002-5.015-2.83-6.829-1.827-1.814-4.254-2.814-6.842-2.815-5.379 0-9.756 4.34-9.759 9.68-.001 1.77.532 3.5 1.542 5.008l-.94 3.433 3.564-.925zm11.33-5.362c-.3-.152-1.772-.875-2.047-.975-.275-.1-.475-.152-.674.152s-.776.976-.95 1.178c-.173.201-.347.226-.647.075-.3-.152-1.267-.467-2.414-1.484-.892-.795-1.493-1.777-1.668-2.078-.173-.3-.018-.462.132-.612.135-.135.3-.349.45-.524.149-.174.199-.299.299-.499.1-.2.05-.375-.025-.524-.075-.152-.674-1.626-.925-2.226-.243-.585-.49-.507-.674-.507-.174-.002-.374-.002-.574-.002s-.524.075-.798.375c-.276.3-1.05 1.026-1.05 2.502s.75 2.926.85 3.076c.1.151 1.474 2.251 3.572 3.155.5.216.89.345 1.196.44.503.16 1.037.137 1.428.077.437-.066 1.343-.549 1.533-1.052.19-.502.19-.933.133-1.026-.057-.093-.215-.154-.515-.304z"/></svg> WhatsApp Me
+                </a>
+            </div>
+        </div>
+        <div class="hero-card reveal">
+            <img class="profile" src="assets/profile/profile.jpg" alt="Arul Pandi P profile photo">
+            <div class="hero-badge"><b>2+ Years</b><br><span class="sub">Graphic Design Experience</span></div>
+        </div>
+    </div>
+</header>
+
+<section class="section reveal" id="about">
+    <div class="title-row">
+        <div>
+            <h2>About Me</h2>
+            <p class="sub">Creative Graphic Designer & Visual Storyteller from Thanjavur, Tamil Nadu.</p>
+        </div>
+    </div>
+    <div class="about-grid">
+        <div class="panel">
+            <h3>Professional Profile</h3>
+            <p class="sub">I create premium posters, logos, event certificates, video editing visuals, invitation designs, digital marketing creatives, UI concepts and print designs. My design approach focuses on clean hierarchy, bold typography, attractive color combinations and print-ready output.</p>
+            <div class="stats">
+                <div class="stat"><strong data-count="150">0</strong><span>Creative Designs</span></div>
+                <div class="stat"><strong data-count="80">0</strong><span>Events</span></div>
+                <div class="stat"><strong data-count="20">0</strong><span>Brand Projects</span></div>
+                <div class="stat"><strong data-count="15">0</strong><span>Departments</span></div>
+                <div class="stat"><strong data-count="2">0</strong><span>Years Experience</span></div>
+            </div>
+        </div>
+        <div class="panel">
+            <h3>Personal & Contact Info</h3>
+            <div class="contact-list">
+                <div class="contact-link"><b>Phone:</b> <a href="tel:+919585684089">+91 9585684089</a></div>
+                <div class="contact-link"><b>Email:</b> <a href="mailto:pandiarul2003@gmail.com">pandiarul2003@gmail.com</a></div>
+                <div class="contact-link"><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/arul-pandi-99735b413/" target="_blank" rel="noopener">arul-pandi-99735b413</a></div>
+                <div class="contact-link"><b>Location:</b> Pattukkottai, Thanjavur, Tamil Nadu, India</div>
+                <div class="contact-link"><b>Languages:</b> Tamil, English</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="services">
+    <div class="title-row">
+        <div>
+            <h2>Services</h2>
+            <p class="sub">Design services based on my own real project experience.</p>
+        </div>
+    </div>
+    <div class="service-grid">
+        <div class="service"><i>🎨</i><h3>Poster Design</h3><p class="sub">Academic, event, celebration, awareness and social media posters.</p></div>
+        <div class="service"><i>✒️</i><h3>Logo Design</h3><p class="sub">Brand marks, entertainment logos and identity concepts.</p></div>
+        <div class="service"><i>📦</i><h3>Packaging</h3><p class="sub">Product mockups, box designs and merchandise presentation.</p></div>
+        <div class="service"><i>📱</i><h3>UI / Website</h3><p class="sub">Mobile UI concepts, landing pages and digital layouts.</p></div>
+        <div class="service"><i>🏆</i><h3>Certificates</h3><p class="sub">Award, appreciation and participation certificate designs.</p></div>
+        <div class="service"><i>📖</i><h3>Brochures</h3><p class="sub">Print-ready brochures, flyers and institutional creatives.</p></div>
+        <div class="service"><i>🎬</i><h3>Video Editing</h3><p class="sub">Basic video editing, motion poster concepts and digital content.</p></div>
+        <div class="service"><i>🪪</i><h3>ID & Invitation</h3><p class="sub">ID cards, event invitations, exam sheets and print layouts.</p></div>
+    </div>
+</section>
+
+<section class="section reveal" id="featured">
+    <div class="title-row">
+        <div>
+            <h2>Featured Original Works</h2>
+            <p class="sub">Selected projects from my own design portfolio.</p>
+        </div>
+    </div>
+    <div class="feature-grid" id="featuredGrid"></div>
+</section>
+
+<section class="section reveal" id="portfolio">
+    <div class="title-row">
+        <div>
+            <h2>Complete Portfolio</h2>
+            <p class="sub">All works added here are my own original designs.</p>
+        </div>
+    </div>
+    <div class="filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Posters">Posters</button>
+        <button class="filter" data-filter="Social Media">Social Media</button>
+        <button class="filter" data-filter="Certificates">Certificates</button>
+        <button class="filter" data-filter="Brochures">Brochures</button>
+        <button class="filter" data-filter="Branding">Branding</button>
+        <button class="filter" data-filter="UI/UX">UI/UX</button>
+        <button class="filter" data-filter="Print Designs">Print Designs</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+</section>
+
+<section class="section reveal" id="skills">
+    <div class="title-row">
+        <div>
+            <h2>Skills & Software</h2>
+            <p class="sub">Design, editing and layout tools used in my workflow.</p>
+        </div>
+    </div>
+    <div class="skills">
+        <div class="skill" data-level="95"><div class="skill-head"><b>Photoshop</b><span>95%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="90"><div class="skill-head"><b>Illustrator</b><span>90%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="88"><div class="skill-head"><b>CorelDRAW</b><span>88%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="86"><div class="skill-head"><b>Canva</b><span>86%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="82"><div class="skill-head"><b>Premiere Pro</b><span>82%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="80"><div class="skill-head"><b>InDesign</b><span>80%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="84"><div class="skill-head"><b>Photo Editing</b><span>84%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="78"><div class="skill-head"><b>Video Editing</b><span>78%</span></div><div class="bar"><i></i></div></div>
+        <div class="skill" data-level="92"><div class="skill-head"><b>Typography</b><span>92%</span></div><div class="bar"><i></i></div></div>
+    </div>
+    <div class="software">
+        <div class="soft">Ps</div><div class="soft">Ai</div><div class="soft">Id</div><div class="soft">Pr</div><div class="soft">CorelDRAW</div><div class="soft">Canva</div>
+    </div>
+</section>
+
+<section class="section reveal" id="resume">
+    <div class="title-row">
+        <div>
+            <h2>Resume</h2>
+            <p class="sub">Education, work experience and professional journey.</p>
+        </div>
+        <a class="btn primary" href="assets/arul-pandi-resume.jpg" download>Download Resume Image</a>
+    </div>
+    <div class="resume-box">
+        <img class="resume-img" src="assets/arul-pandi-resume.jpg" alt="Arul Pandi P resume design">
+        <div class="panel">
+            <h3>Experience</h3>
+            <div class="timeline">
+                <div class="time-item"><b>2023 – 2026</b><div><strong>Graphic Designer</strong><br>Rathinam College of Arts & Science<br><span class="sub">Event posters, certificates, video editing, logo design, ID card designs, college invitation design and digital marketing.</span></div></div>
+                <div class="time-item"><b>2022 – 2023</b><div><strong>Designer & Printing Specialist</strong><br>Sangee & Imayam Flex Printing<br><span class="sub">Flex printing, ID cards, exam answer sheets, book cover design, invitation design, social media posters and thumbnail design.</span></div></div>
+                <div class="time-item"><b>2021 – 2022</b><div><strong>Freelance Creative Designer</strong><br>Alappara Sandigala<br><span class="sub">College invitation design, social media design, posters and thumbnails.</span></div></div>
+            </div>
+            <h3 style="margin-top:28px">Education</h3>
+            <div class="timeline">
+                <div class="time-item"><b>2021 – 2024</b><div><strong>B.Sc Visual Communication & E-Media</strong><br>Rathinam College of Arts & Science</div></div>
+                <div class="time-item"><b>2019 – 2021</b><div><strong>HSC</strong><br>St. Thomas Higher Secondary School — 66%</div></div>
+                <div class="time-item"><b>2018 – 2019</b><div><strong>SSLC</strong><br>St. Thomas Higher Secondary School — 69%</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal" id="contact">
+    <div class="title-row">
+        <div>
+            <h2>Let’s Work Together</h2>
+            <p class="sub">For posters, branding, UI designs, certificates, brochures and social media creatives.</p>
+        </div>
+    </div>
+    <div class="contact">
+        <div class="panel">
+            <h3>Contact Details</h3>
+            <div class="contact-list">
+                <a class="contact-link" href="tel:+919585684089">📞 +91 9585684089</a>
+                <a class="contact-link" href="mailto:pandiarul2003@gmail.com">✉️ pandiarul2003@gmail.com</a>
+                <a class="contact-link" href="https://www.linkedin.com/in/arul-pandi-99735b413/" target="_blank" rel="noopener">🔗 LinkedIn Profile</a>
+                <div class="contact-link">📍 Pattukkottai, Thanjavur, Tamil Nadu, India</div>
+            </div>
+            <div class="map">
+                <div><b>Location</b><br>Pattukkottai, Thanjavur<br>Tamil Nadu, India</div>
+            </div>
+        </div>
+        <form action="https://formsubmit.co/pandiarul2003@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Portfolio Enquiry - Arul Pandi P">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            
+            <input name="Name" placeholder="Your Name" required>
+            <input name="Email" type="email" placeholder="Your Email" required>
+            <input name="Phone" placeholder="Phone Number">
+            <input name="Subject" placeholder="Subject" required>
+            <textarea name="Message" placeholder="Project Details" required></textarea>
+            
+            <button class="btn primary" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>© 2026 Arul Pandi P. All Rights Reserved. | Original Design Portfolio</footer>
+
+<div class="modal" id="modal">
+    <button class="close" onclick="closeModal()" aria-label="Close modal">×</button>
+    <div class="modal-box">
+        <img class="modal-img" id="mImg" alt="Project preview image">
+        <div class="modal-content">
+            <span class="eyebrow" id="mCat"></span>
+            <h2 id="mTitle" style="margin: 10px 0 15px;"></h2>
+            <p class="sub" id="mDesc"></p>
+            <div class="meta">
+                <div><b>Client / Organization:</b> <span id="mClient"></span></div>
+                <div><b>Year:</b> <span id="mYear"></span></div>
+                <div><b>Software:</b> <span id="mTools"></span></div>
+                <div><b>Work Type:</b> Original Design by Arul Pandi P</div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="prevNext(-1)">Previous</button> 
+                <button class="btn primary" onclick="prevNext(1)">Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Updated structured dataset mapped perfectly to your new unzipped assets folder ecosystem paths
+const projects = [
+    {title:'NPTEL All India Rank 3',category:'Posters',client:'Rathinam Global',year:'2026',tools:'Photoshop, Illustrator',desc:'Premium achievement poster highlighting NPTEL Local Chapter All India Rank 3.',img:'assets/portfolio/posters/nptel-rank3-poster.png',featured:true},
+    {title:'IPR Awareness Program',category:'Posters',client:'Department of Biotechnology',year:'2026',tools:'Photoshop',desc:'Professional academic event poster for IPR awareness program.',img:'assets/portfolio/posters/biotech-event-poster.jpg',featured:true},
+    {title:'Invitation Design',category:'Posters',client:'Rathinam Event',year:'2026',tools:'Photoshop, Illustrator',desc:'Formal invitation-style poster with premium academic event presentation.',img:'assets/portfolio/posters/invitation-design.jpg'},
+    {title:'Face Painting Competition',category:'Posters',client:'Department of Commerce',year:'2026',tools:'Photoshop',desc:'Creative competition poster with vibrant art-focused visual treatment.',img:'assets/portfolio/posters/face-painting-poster.jpg'},
+    {title:'Bone Mineral Density Screening',category:'Posters',client:'Medical Camp',year:'2026',tools:'Photoshop',desc:'Healthcare camp poster with detailed information layout and medical theme.',img:'assets/portfolio/posters/bone-camp-poster.jpg'},
+    
+    {title:'Startup Achievement Poster',category:'Social Media',client:'Rathinam Global',year:'2026',tools:'Photoshop, Illustrator',desc:'Student startup recognition creative for digital and print announcement.',img:'assets/portfolio/social-media/startup-congrats-poster.jpg',featured:true},
+    {title:'Workshop Speaker Promo',category:'Social Media',client:'Department of English',year:'2026',tools:'Photoshop, Canva',desc:'Clean green and white speaker promo layout for academic guest lecture.',img:'assets/portfolio/social-media/workshop-speaker-promo.jpg'},
+    {title:'RGU Announcement Creative',category:'Social Media',client:'Rathinam Global University',year:'2026',tools:'Photoshop',desc:'Announcement poster for Rathinam Global University with clean institutional branding.',img:'assets/portfolio/social-media/rgu-announcement.jpg'},
+    
+    {title:'Rathinam Mobile App UI',category:'UI/UX',client:'Rathinam Group',year:'2026',tools:'Figma, Photoshop',desc:'Mobile app interface concept with clean academic service navigation.',img:'assets/portfolio/branding/rathinam-mobile-ui.jpg',featured:true},
+    {title:'AS Hub Packaging Design',category:'Branding',client:'AS Hub',year:'2026',tools:'Illustrator, Photoshop',desc:'Chocolate box packaging mockup with premium brand presentation.',img:'assets/portfolio/branding/as-hub-packaging.jpg',featured:true},
+    {title:'Aadikitte Iruppom Logo',category:'Branding',client:'Personal Brand',year:'2026',tools:'Illustrator',desc:'Bold entertainment-style logo identity with colorful stage and microphone theme theme.',img:'assets/portfolio/branding/aadikitte-iruppom-logo.png'},
+    
+    {title:'Star Awards Stage Banner',category:'Print Designs',client:'Rathinam Star Awards',year:'2026',tools:'Photoshop, CorelDRAW',desc:'Wide-format stage banner designed for award ceremony branding.',img:'assets/portfolio/print-designs/star-awards-banner.jpg',featured:true},
+    {title:'Branded Mug Mockup',category:'Print Designs',client:'Rathinam Merchandise',year:'2026',tools:'Photoshop',desc:'Product mockup created for brand presentation and merchandise preview.',img:'assets/portfolio/print-designs/branded-mug.jpg'},
+    {title:'Event Wristband Mockup',category:'Print Designs',client:'Rathinam Grand Fest',year:'2026',tools:'Photoshop',desc:'Floating wristband mockup design for event branding presentation.',img:'assets/portfolio/print-designs/event-creative-01.jpeg'}
+];
+
+const portfolioGrid = document.getElementById('portfolioGrid');
+const featuredGrid = document.getElementById('featuredGrid');
+
+// Card HTML Grid Node Generator
+function cardHTML(p, i, featured = false) {
+    return `
+    <article class="${featured ? 'feature-card' : 'project-card'}" data-category="${p.category}">
+        <button class="project-open" data-index="${i}" aria-label="Open project details for ${p.title}">
+            <span class="image-wrap"><img src="${p.img}" alt="${p.title}" loading="lazy"></span>
+            <span class="project-info">
+                <span><em>${p.category}</em><strong>${p.title}</strong></span>
+                <small>${p.year}</small>
+            </span>
+        </button>
+    </article>`;
+}
+
+// Populate Grid Dom Structuring
+portfolioGrid.innerHTML = projects.map((p, i) => cardHTML(p, i)).join('');
+featuredGrid.innerHTML = projects.map((p, i) => p.featured ? cardHTML(p, i, true) : '').join('');
+
+// Modal Configuration Mapping Logic
+let current = 0;
+const modal = document.getElementById('modal');
+const mImg = document.getElementById('mImg'), mTitle = document.getElementById('mTitle'), mCat = document.getElementById('mCat'), 
+      mDesc = document.getElementById('mDesc'), mClient = document.getElementById('mClient'), mYear = document.getElementById('mYear'), mTools = document.getElementById('mTools');
+
+document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-index]');
+    if (trigger) openModal(parseInt(trigger.dataset.index));
+});
+
+function openModal(i) {
+    current = i;
+    const p = projects[i];
+    mImg.src = p.img;
+    mTitle.textContent = p.title;
+    mCat.textContent = p.category;
+    mDesc.textContent = p.desc;
+    mClient.textContent = p.client;
+    mYear.textContent = p.year;
+    mTools.textContent = p.tools;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function prevNext(n) {
+    openModal((current + n + projects.length) % projects.length);
+}
+
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (modal.classList.contains('active')) {
+        if (e.key === 'ArrowRight') prevNext(1);
+        if (e.key === 'ArrowLeft') prevNext(-1);
+    }
+});
+
+// Dynamic Portfolio Sorting Engine
+document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const targetFilter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.style.display = (targetFilter === 'All' || card.dataset.category === targetFilter) ? 'block' : 'none';
+    });
+}));
+
+// Performance IntersectionObserver Setup
+const revealObs = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) {
+        en.target.classList.add('show');
+        revealObs.unobserve(en.target);
+    }
+}), { threshold: .12 });
+
+document.querySelectorAll('.reveal, .project-card, .feature-card, .service, .skill').forEach(el => {
+    el.classList.add('reveal');
+    revealObs.observe(el);
+});
+
+// Skill Bars Fill Intersection Trigger
+const skillObs = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) {
+        document.querySelectorAll('.skill').forEach(s => s.querySelector('i').style.width = s.dataset.level + '%');
+        skillObs.disconnect();
+    }
+}), { threshold: .3 });
+skillObs.observe(document.getElementById('skills'));
+
+// Stats Milestones Animation Counters Driver Engine
+const countObs = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) {
+        document.querySelectorAll('[data-count]').forEach(el => {
+            let end = +el.dataset.count, cur = 0, step = Math.max(1, Math.ceil(end / 60));
+            let t = setInterval(() => {
+                cur += step;
+                if (cur >= end) { cur = end; clearInterval(t); }
+                el.textContent = cur + '+';
+            }, 25);
+        });
+        countObs.disconnect();
+    }
+}), { threshold: .3 });
+countObs.observe(document.getElementById('about'));
+
+// Hero Content Auto-Typing Loop Setup
+const words = ['visual communication', 'poster design', 'brand identity', 'digital creativity', 'print design'];
+let wi = 0, ci = 0, del = false;
+function type() {
+    const el = document.getElementById('typing'), w = words[wi];
+    el.textContent = w.slice(0, ci);
+    if (!del && ci < w.length) ci++;
+    else if (del && ci > 0) ci--;
+    else { del = !del; if (!del) wi = (wi + 1) % words.length; }
+    setTimeout(type, del ? 45 : 90);
+}
+type();
+
+// App Initialization Hooks
+window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hide'), 650));
+window.addEventListener('scroll', () => {
+    document.getElementById('progress').style.width = (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + '%';
+});
+
+// Responsive Menu Control Interface Setup
+const nav = document.getElementById('nav');
+document.getElementById('menuToggle').addEventListener('click', () => nav.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => nav.classList.remove('open'));
+});
+
+// Navigation Interactive Mapped Buttons Hooks
+document.getElementById('btnWorks').addEventListener('click', () => document.getElementById('portfolio').scrollIntoView());
+document.getElementById('btnResume').addEventListener('click', () => document.getElementById('resume').scrollIntoView());
+document.getElementById('btnContact').addEventListener('click', () => document.getElementById('contact').scrollIntoView());
+
+// Custom Pointer Coordinates Tracker
+const cursor = document.getElementById('cursor'), glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = glow.style.left = e.clientX + 'px';
+    cursor.style.top = glow.style.top = e.clientY + 'px';
+});
+
+// 3D Matrix Perspective Interactive Tilt Controls Configuration Setup
+document.querySelectorAll('.hero-card, .project-card, .feature-card').forEach(card => card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.transform = `perspective(900px) rotateX(${-(y - r.height / 2) / 35}deg) rotateY(${(x - r.width / 2) / 35}deg)`;
+}));
+document.querySelectorAll('.hero-card, .project-card, .feature-card').forEach(card => card.addEventListener('mouseleave', cardEl => {
+    cardEl.currentTarget.style.transform = '';
+}));
+</script>
+</body>
+</html>
